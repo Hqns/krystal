@@ -104,6 +104,14 @@ Android identity and versions:
 | Gradle distribution | 9.3.1 |
 | Encoder plugin | `ffmpeg_kit_flutter_new` 4.6.7 |
 
+Measured on this machine:
+
+- First debug build after a cold cache: **923 s** (~15 min).
+- Output: `build/app/outputs/flutter-apk/app-debug.apk`, **312 MB** because it packs
+  every ABI. `--split-per-abi` in release brings one ABI down to a normal size.
+- A later release should switch to an FFmpegKit variant carrying only the codecs
+  Krystal uses (x264, AAC, scale, signalstats).
+
 ## 7. Signing
 
 - Now: debug signing, installed over ADB.

@@ -38,7 +38,7 @@ quality should remain like the original 4K or 2K."*
 | Design spec rewritten to the measurements | done |
 | Dart core (gate, planner, motion, encoder, verifier) | done, `dart analyze` clean |
 | Desktop CLI end-to-end | done, 3 paths verified |
-| Flutter Android scaffold | done, `com.damtechdesigns.krystal`; first APK build verifying |
+| Flutter Android scaffold | done, `com.damtechdesigns.krystal`; debug APK builds |
 | Foreground encode service | not started |
 | Share-to-status handoff | not started |
 | Calibration UI | not started |
