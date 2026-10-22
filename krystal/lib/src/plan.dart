@@ -26,8 +26,8 @@ class Planner {
         profile: profile,
         kind: PlanKind.passThrough,
         segments: segments,
-        targetWidth: _even(info.width),
-        targetHeight: _even(info.height),
+        targetWidth: _even(info.displayWidth),
+        targetHeight: _even(info.displayHeight),
         videoBitrate: info.bitrate,
         fill: fill,
         motion: MotionClass.still,
@@ -95,13 +95,8 @@ class Planner {
   /// Fit inside a box whose long edge is [longEdge]. Never upscales: a 720p
   /// source re-encoded at 4K spends bits on invented detail.
   (int, int) fitInto(MediaInfo info, int longEdge) {
-    var w = info.width.toDouble();
-    var h = info.height.toDouble();
-    if (info.rotation == 90 || info.rotation == 270) {
-      final t = w;
-      w = h;
-      h = t;
-    }
+    var w = info.displayWidth.toDouble();
+    var h = info.displayHeight.toDouble();
     if (w <= 0 || h <= 0) return (_even(longEdge), _even((longEdge * 9 / 16).round()));
 
     final srcLong = max(w, h);

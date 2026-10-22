@@ -109,13 +109,8 @@ class FilterBuilder {
 
   /// The largest even box inside w×h that keeps the source aspect.
   (int, int) _fit(MediaInfo info, int w, int h) {
-    var sw = info.width.toDouble();
-    var sh = info.height.toDouble();
-    if (info.rotation == 90 || info.rotation == 270) {
-      final t = sw;
-      sw = sh;
-      sh = t;
-    }
+    var sw = info.displayWidth.toDouble();
+    var sh = info.displayHeight.toDouble();
     if (sw <= 0 || sh <= 0) return (w, h);
     final srcAspect = sw / sh;
     final boxAspect = w / h;

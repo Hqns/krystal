@@ -63,8 +63,22 @@ class MediaInfo {
         audioSampleRate = 0,
         rotation = 0;
 
-  bool get isPortrait => height >= width;
-  double get aspect => width / height;
+  /// Rotation normalised to 0, 90, 180 or 270 degrees. FFmpeg reports
+  /// anticlockwise turns as negative values, so -90 is a quarter turn too.
+  int get normalizedRotation {
+    final r = rotation % 360;
+    return r < 0 ? r + 360 : r;
+  }
+
+  bool get isQuarterTurn =>
+      normalizedRotation == 90 || normalizedRotation == 270;
+
+  /// Dimensions as the viewer sees them, with the display matrix applied.
+  int get displayWidth => isQuarterTurn ? height : width;
+  int get displayHeight => isQuarterTurn ? width : height;
+
+  bool get isPortrait => displayHeight >= displayWidth;
+  double get aspect => displayWidth / displayHeight;
 
   /// PQ or HLG transfer, or a high-bit-depth format.
   bool get isHdr {
@@ -79,7 +93,7 @@ class MediaInfo {
   /// True when a 10-bit / 4:2:2 / 4:4:4 source has to be flattened for Android.
   bool get needs8Bit => pixelFormat != 'yuv420p' && pixelFormat != 'yuvj420p';
 
-  String get resolution => '${width}x$height';
+  String get resolution => '${displayWidth}x$displayHeight';
 
   @override
   String toString() =>
