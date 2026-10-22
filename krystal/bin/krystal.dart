@@ -7,6 +7,7 @@ const _usage = '''
 Krystal — WhatsApp Status without the blur.
 
   krystal inspect <file...>
+  krystal motion <file...>
   krystal make <file...> [options]
   krystal chart [--out calibration.mp4] [--size 2160x3840]
   krystal check --chart <original> --returned <file> [--write-profile device.json]
@@ -42,6 +43,8 @@ Future<void> main(List<String> argv) async {
     switch (command) {
       case 'inspect':
         await _inspect(ffmpeg, parsed);
+      case 'motion':
+        await _motion(ffmpeg, parsed);
       case 'make':
         await _make(ffmpeg, parsed);
       case 'chart':
@@ -75,6 +78,40 @@ Future<void> _inspect(Ffmpeg ffmpeg, _Args args) async {
         '${info.hasAudio ? '  audio ${info.audioCodec} ${info.audioChannels}ch' : '  no audio'}'
         '${info.isHdr ? '  HDR' : ''}'
         '${info.rotation != 0 ? '  rotation ${info.rotation}°' : ''}');
+  }
+}
+
+Future<void> _motion(Ffmpeg ffmpeg, _Args args) async {
+  if (args.positional.isEmpty) {
+    stderr.writeln('motion needs at least one input file.');
+    exitCode = 2;
+    return;
+  }
+
+  final probe = Probe(ffmpeg);
+  final analyzer = MotionAnalyzer(ffmpeg);
+
+  for (final input in args.positional) {
+    final info = await probe.inspect(input);
+    final score = info.kind == SourceKind.image ? 0.0 : await analyzer.score(input);
+    final cls = MotionClass.fromScore(score);
+
+    // Never upscale: the ladder caps the long edge, it does not raise it.
+    final sourceLong =
+        info.displayWidth > info.displayHeight ? info.displayWidth : info.displayHeight;
+    final longEdge = cls.longEdge < sourceLong ? cls.longEdge : sourceLong;
+    final scale = longEdge / sourceLong;
+    var w = (info.displayWidth * scale).round();
+    var h = (info.displayHeight * scale).round();
+    if (w.isOdd) w -= 1;
+    if (h.isOdd) h -= 1;
+
+    final name = input.split(RegExp(r'[\\/]')).last;
+    stdout.writeln(name);
+    stdout.writeln('  ${info.resolution}  ${_clock(info.duration)}  '
+        '${(info.bitrate / 1e6).toStringAsFixed(2)} Mbps  ${_mb(info.sizeBytes)} MB');
+    stdout.writeln('  motion ${score.toStringAsFixed(2)}  ->  ${cls.label}'
+        '  ->  ${w}x$h');
   }
 }
 
