@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.damtechdesigns.krystal"
+    namespace = "com.hanspxl.myshine"
     compileSdk = 36
     ndkVersion = flutter.ndkVersion
 
@@ -15,7 +15,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.damtechdesigns.krystal"
+        applicationId = "com.hanspxl.myshine"
         minSdk = 24
         targetSdk = 36
         // Uses the version code from pubspec.yaml. When using split APKs, 1000 * ABI_VERSION
