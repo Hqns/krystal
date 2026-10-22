@@ -1,0 +1,73 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "analyze",
+      "type": "shell",
+      "command": "dart analyze",
+      "options": { "cwd": "${workspaceFolder}/krystal" },
+      "problemMatcher": []
+    },
+    {
+      "label": "pub get",
+      "type": "shell",
+      "command": "flutter pub get",
+      "options": { "cwd": "${workspaceFolder}/krystal" },
+      "problemMatcher": []
+    },
+    {
+      "label": "build apk (debug)",
+      "type": "shell",
+      "command": "flutter build apk --debug",
+      "options": { "cwd": "${workspaceFolder}/krystal" },
+      "problemMatcher": []
+    },
+    {
+      "label": "run on device",
+      "type": "shell",
+      "command": "flutter run -d ${input:deviceId}",
+      "options": { "cwd": "${workspaceFolder}/krystal" },
+      "problemMatcher": []
+    },
+    {
+      "label": "cli: inspect",
+      "type": "shell",
+      "command": "dart run bin/krystal.dart inspect ${input:mediaPath}",
+      "options": { "cwd": "${workspaceFolder}/krystal" },
+      "problemMatcher": []
+    },
+    {
+      "label": "cli: make",
+      "type": "shell",
+      "command": "dart run bin/krystal.dart make ${input:mediaPath} --out ${input:outputDir}",
+      "options": { "cwd": "${workspaceFolder}/krystal" },
+      "problemMatcher": []
+    },
+    {
+      "label": "device: latest delivered status",
+      "type": "shell",
+      "command": "${workspaceFolder}/scripts/device.ps1 latest",
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "mediaPath",
+      "type": "promptString",
+      "description": "Path to the media file"
+    },
+    {
+      "id": "outputDir",
+      "type": "promptString",
+      "description": "Output directory",
+      "default": "${workspaceFolder}/assets/out"
+    },
+    {
+      "id": "deviceId",
+      "type": "promptString",
+      "description": "Device id (flutter devices)",
+      "default": "adb-38091JEHN08212-3AMy3s._adb-tls-connect._tcp"
+    }
+  ]
+}

@@ -59,6 +59,7 @@ refs/tiktok-mass-report-bot/
 # Temporary work
 tmp/
 temp/
+returned/
 *.log
 *.tmp
 *.bak
