@@ -1,0 +1,68 @@
+# Build output and local media
+# Large binaries live on disk, not in git.
+
+assets/samples/
+assets/out/
+refs/**/*.mkv
+refs/**/*.mp4
+refs/**/*.exe
+refs/**/*.zip
+*.apk
+*.aab
+
+# Dart / Flutter
+.dart_tool/
+.packages
+build/
+**/build/
+.flutter-plugins
+.flutter-plugins-dependencies
+*.iml
+
+# Android
+.gradle/
+**/.gradle/
+local.properties
+key.properties
+*.jks
+*.keystore
+**/android/app/debug/
+**/android/app/release/
+
+# Node (research tooling)
+node_modules/
+**/node_modules/
+
+# Editors and OS
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Nested repositories (each keeps its own history, do not embed as gitlinks)
+Tiktok-Report-Ban-Tool/
+refs/TikTok-Ban-Bot/
+refs/TikTok-Mass-Reporter/
+refs/TikTok-Report-Tool/
+refs/TikTok-Unbanner/
+refs/Tiktok-Report-Ban-Tool/
+refs/tiktok-mass-report-bot/
+
+# Python build artefacts
+*.egg-info/
+
+# Temporary work
+tmp/
+temp/
+*.log
+*.tmp
+*.bak
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
