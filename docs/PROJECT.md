@@ -69,7 +69,7 @@ Order and checkboxes: [`ROADMAP.md`](ROADMAP.md).
 
 | Decision | State |
 |---|---|
-| Application id | `com.damtechdesigns.krystal`, matching the existing DamTech namespace. Cheap to change now, expensive later. |
+| Application id | `com.hanspxl.myshine`, chosen by the owner. Cheap to change now, expensive later. |
 | Release signing key | owner's password; debug signing is enough until then |
 | Git remote | optional; local history is already meaningful |
 | UI language | English default; Swahili localisation later |
@@ -111,4 +111,4 @@ D:\MAJANGA
 | Date | What happened |
 |---|---|
 | 2026-10-21 | Design approved; first spec written. |
-| 2026-10-22 | Gate measured; 4K proven; spec rewritten; core rebuilt; repo initialised; Android scaffold added. |
+| 2026-10-22 | Gate measured; 4K proven; spec rewritten; core rebuilt; repo initialised; Android scaffold added; application id moved to `com.hanspxl.myshine`; motion ladder validated on real footage; display-matrix rotation fixed. |

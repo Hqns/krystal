@@ -73,6 +73,8 @@ Then post from **WhatsApp Business** and pull the delivered copy:
 
 Quirks that cost time before:
 
+- `.\scripts\device.ps1` resolves the serial itself. The mDNS name is stable across
+  reconnects; the `ip:port` behind it is not.
 - `adb pull` paths with spaces must be passed unescaped, in quotes.
 - `adb shell` mangles parentheses and quotes through PowerShell. Keep those commands
   simple, or use a pipe: `find ... | xargs rm -f`.
@@ -96,7 +98,7 @@ Android identity and versions:
 
 | Setting | Value |
 |---|---|
-| Application id | `com.damtechdesigns.krystal` |
+| Application id | `com.hanspxl.myshine` |
 | minSdk | 24 |
 | compileSdk / targetSdk | 36 / 36 |
 | Java | 17 |

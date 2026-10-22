@@ -155,3 +155,29 @@ only when distribution is real.
 choose, not the agent's.
 
 **Cost.** None until release.
+
+---
+
+## D013 — Geometry is display geometry
+
+**Decision.** Every size decision uses `displayWidth` / `displayHeight`, with the
+display matrix normalised to 0/90/180/270 first.
+
+**Why.** A real WhatsApp clip carried `rotation=-90`. The first version only checked
+`90 || 270`, treated a portrait video as 1920×1080, and produced a sideways 1280×720
+file. SSIM against the source collapsed to 0.23 — a failure that no synthetic test
+caught. After the fix the same clip encodes at 720×1280 and scores 0.974.
+
+**Cost.** None; it is a correctness rule.
+
+---
+
+## D014 — Application id is `com.hanspxl.myshine`
+
+**Decision.** Ship under `com.hanspxl.myshine`, not the DamTech namespace.
+
+**Why.** The owner chose the id. Changing it before the first install costs minutes;
+after release it creates a second app and strands data.
+
+**Cost.** The Kotlin package, the FileProvider authority and every store record follow
+the id.

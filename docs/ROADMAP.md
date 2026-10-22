@@ -24,7 +24,7 @@ Legend: `[x]` done · `[~]` in progress · `[ ]` not started
 - [x] Still clips at native resolution with silent AAC
 - [x] Full→limited range fix for JPEG sources
 - [x] `dart analyze` clean, CLI green
-- [ ] Motion thresholds validated on real footage
+- [x] Motion thresholds validated on real footage (2026-10-22)
 
 ## Phase 2 — Android shell
 

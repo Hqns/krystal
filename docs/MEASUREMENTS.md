@@ -138,7 +138,32 @@ adb -s <serial> pull "/sdcard/Android/media/com.whatsapp.w4b/WhatsApp Business/M
 adb -s <serial> shell content call --uri content://media --method scan_volume --arg external_primary
 ```
 
-## 9. Caveats
+## 9. Real footage, 2026-10-22
+
+Pulled from the phone's own gallery, not generated:
+
+| Clip | Source | Motion | Class | Output | SSIM |
+|---|---|---|---|---|---|
+| `real_screen_portrait` | 1080×2400, 20.5 s, 41.0 MB | 2.96 | near-static | 1080×2400, 1.68 Mbps, 4.30 MB | 0.976 |
+| `real_screen_landscape` | 2400×1080, 17.4 s, 25.7 MB | 2.73 | near-static | — | — |
+| `real_screen_short` | 1080×2400, 8.3 s, 14.0 MB | 8.06 | light | 864×1920 planned | — |
+| `real_wa_1080p` | 1080×1920, 6.3 s, 2.6 MB | 12.60 | general | 720×1280, 1.70 Mbps, 1.35 MB | 0.974 |
+| `real_photo_mp` | 2268×4032 JPEG, 9.2 MB | 0.00 | still | 2160×3840, 1.54 Mbps, 0.77 MB | 0.934 |
+
+Two findings that only real footage could produce:
+
+1. **Screen recordings land in near-static** (2.7–3.0), so the ladder keeps them at
+   native resolution. A 41 MB clip becomes 4.3 MB with no geometric loss.
+2. **Display-matrix rotation was being ignored.** `real_wa_1080p` carries
+   `rotation=-90`; the first encode produced a sideways 1280×720 from a portrait
+   source and scored SSIM 0.23 against it. Rotation is now normalised to
+   0/90/180/270 and every geometry decision uses the display dimensions. The
+   corrected encode is 720×1280 and scores 0.974.
+
+The photo path works on a real camera JPEG but is not yet as clean as the synthetic
+case: 0.934 at 2160×3840. Still-clip tuning is open.
+
+## 10. Caveats
 
 - One device, one WhatsApp build. The gate is a client-side constant and is expected
   to hold across devices, but that is **INFERRED**, not measured.
