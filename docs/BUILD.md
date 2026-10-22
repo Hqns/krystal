@@ -86,10 +86,23 @@ Quirks that cost time before:
 ```powershell
 cd D:\MAJANGA\krystal
 flutter pub get
+flutter analyze
 flutter build apk --debug
 flutter build apk --release --split-per-abi
 flutter install
 ```
+
+Android identity and versions:
+
+| Setting | Value |
+|---|---|
+| Application id | `com.damtechdesigns.krystal` |
+| minSdk | 24 |
+| compileSdk / targetSdk | 36 / 36 |
+| Java | 17 |
+| NDK available | 28.2.13676358 |
+| Gradle distribution | 9.3.1 |
+| Encoder plugin | `ffmpeg_kit_flutter_new` 4.6.7 |
 
 ## 7. Signing
 

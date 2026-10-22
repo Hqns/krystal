@@ -28,10 +28,10 @@ Legend: `[x]` done · `[~]` in progress · `[ ]` not started
 
 ## Phase 2 — Android shell
 
-- [ ] `flutter create` Android platform under `krystal/`
-- [ ] Application id `com.damtechdesigns.krystal`
-- [ ] `minSdk 24`, `compileSdk 36`, Java 17, NDK as required
-- [ ] FFmpegKit dependency and `Ffmpeg` abstraction backed by it
+- [x] `flutter create` Android platform under `krystal/`
+- [x] Application id `com.damtechdesigns.krystal`
+- [x] `minSdk 24`, `compileSdk 36`, `targetSdk 36`, Java 17
+- [~] FFmpegKit dependency and `Ffmpeg` abstraction backed by it
 - [ ] File picker, multi-select
 - [ ] Queue screen with per-item state
 - [ ] Progress screen with cancel
