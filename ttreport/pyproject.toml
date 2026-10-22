@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ttreport"
+version = "0.1.0"
+description = "TikTok profile reporter: hybrid browser/replay engine with per-response verification"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "rich>=13.0",
+    "playwright>=1.44",
+]
+
+[project.optional-dependencies]
+fast = ["curl_cffi>=0.6"]
+
+[project.scripts]
+ttreport = "ttreport.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["ttreport*"]
