@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- Finished files handed to WhatsApp through the share sheet. -->
+    <cache-path name="shared" path="shared/" />
+    <!-- Working copies and intermediate outputs. -->
+    <files-path name="output" path="output/" />
+    <files-path name="work" path="work/" />
+</paths>

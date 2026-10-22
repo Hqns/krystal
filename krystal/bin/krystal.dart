@@ -66,7 +66,7 @@ Future<void> _inspect(Ffmpeg ffmpeg, _Args args) async {
   final probe = Probe(ffmpeg);
   for (final input in args.positional) {
     final info = await probe.inspect(input);
-    stdout.writeln('${info.path}');
+    stdout.writeln(info.path);
     stdout.writeln('  ${info.kind.name}  ${info.resolution}  '
         '${info.fps.toStringAsFixed(2)} fps  '
         '${(info.bitrate / 1e6).toStringAsFixed(2)} Mbps  '
