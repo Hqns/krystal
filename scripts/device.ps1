@@ -32,9 +32,11 @@ $SentDir = '/sdcard/Android/media/com.whatsapp.w4b/WhatsApp Business/Media/Whats
 $ReturnedDir = Join-Path (Split-Path -Parent $PSScriptRoot) 'returned'
 
 function Get-Serial {
-    $lines = & $Adb devices | Select-Object -Skip 1 | Where-Object { $_ -match "`tdevice$" }
-    if (-not $lines) { throw 'No device attached. Run: .\scripts\device.ps1 connect' }
-    return ($lines[0] -split "`t")[0]
+    $out = & $Adb devices
+    foreach ($line in $out) {
+        if ($line -match '^(\S+)\s+device$') { return $Matches[1] }
+    }
+    throw 'No device attached. Run: .\scripts\device.ps1 connect'
 }
 
 function Invoke-Shell([string]$Command) {
