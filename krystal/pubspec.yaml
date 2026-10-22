@@ -1,0 +1,10 @@
+name: krystal
+description: WhatsApp Status encoder with a measurement loop.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.6.0
+
+executables:
+  krystal:
