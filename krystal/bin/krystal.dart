@@ -38,7 +38,7 @@ Future<void> main(List<String> argv) async {
   final rest = argv.sublist(1);
   final parsed = _parse(rest);
 
-  final ffmpeg = Ffmpeg();
+  final ffmpeg = DesktopFfmpeg();
   try {
     switch (command) {
       case 'inspect':

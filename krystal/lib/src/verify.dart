@@ -2,7 +2,6 @@
 library;
 
 import 'dart:convert';
-import 'dart:io';
 
 import 'ffmpeg.dart';
 import 'models.dart';
@@ -34,15 +33,13 @@ class Verify {
       '-f', 'null',
       Ffmpeg.nullSink,
     ];
-    final p = await Process.start(ffmpeg.ffmpegPath, args);
-    final errFuture = p.stderr.transform(utf8.decoder).join();
-    final outFuture = p.stdout.drain<void>();
-    final code = await p.exitCode;
-    final err = await errFuture;
-    await outFuture;
-    if (code != 0) return null;
-    final m = RegExp(r'All:\s*([0-9.]+)').firstMatch(err);
-    return m == null ? null : double.tryParse(m.group(1)!);
+    try {
+      final text = await ffmpeg.capture(args);
+      final m = RegExp(r'All:\s*([0-9.]+)').firstMatch(text);
+      return m == null ? null : double.tryParse(m.group(1)!);
+    } on FfmpegException {
+      return null;
+    }
   }
 
   /// SSIM of [output] against [source], after fitting the source into the
@@ -65,15 +62,13 @@ class Verify {
       '-f', 'null',
       Ffmpeg.nullSink,
     ];
-    final p = await Process.start(ffmpeg.ffmpegPath, args);
-    final errFuture = p.stderr.transform(utf8.decoder).join();
-    final outFuture = p.stdout.drain<void>();
-    final code = await p.exitCode;
-    final err = await errFuture;
-    await outFuture;
-    if (code != 0) return null;
-    final m = RegExp(r'All:\s*([0-9.]+)').firstMatch(err);
-    return m == null ? null : double.tryParse(m.group(1)!);
+    try {
+      final text = await ffmpeg.capture(args);
+      final m = RegExp(r'All:\s*([0-9.]+)').firstMatch(text);
+      return m == null ? null : double.tryParse(m.group(1)!);
+    } on FfmpegException {
+      return null;
+    }
   }
 
   /// A one-line compliance verdict for a produced file.

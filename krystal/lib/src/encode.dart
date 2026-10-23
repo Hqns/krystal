@@ -283,7 +283,7 @@ class Encoder {
     if (!options.twoPass) {
       final args = <String>[
         '-y', '-hide_banner', '-loglevel', 'error',
-        '-progress', 'pipe:1', '-nostats',
+        '-progress', 'pipe:1',
         ...inputArgs,
         ...videoArgs,
         ...audioArgs,
@@ -319,7 +319,7 @@ class Encoder {
 
     final second = <String>[
       '-y', '-hide_banner', '-loglevel', 'error',
-      '-progress', 'pipe:1', '-nostats',
+      '-progress', 'pipe:1',
       ...inputArgs,
       ...passVideo,
       '-pass', '2',
@@ -343,7 +343,7 @@ class Encoder {
     final t = seconds.toStringAsFixed(2);
     final base = <String>[
       '-y', '-hide_banner', '-loglevel', 'error',
-      '-progress', 'pipe:1', '-nostats',
+      '-progress', 'pipe:1',
       '-loop', '1',
       '-framerate', '${plan.profile.fps}',
       '-t', t,

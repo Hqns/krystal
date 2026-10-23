@@ -6,7 +6,6 @@
 library;
 
 import 'dart:convert';
-import 'dart:io';
 
 import 'ffmpeg.dart';
 
@@ -18,7 +17,7 @@ class MotionAnalyzer {
   /// Mean absolute luma difference between consecutive frames, averaged over a
   /// 256x256 downscale sampled at 10 fps. A still clip scores 0.
   Future<double> score(String path) async {
-    final args = [
+    final text = await ffmpeg.capture([
       '-hide_banner',
       '-nostdin',
       '-i', path,
@@ -30,22 +29,11 @@ class MotionAnalyzer {
           'metadata=print:key=lavfi.signalstats.YAVG',
       '-f', 'null',
       Ffmpeg.nullSink,
-    ];
-
-    final p = await Process.start(ffmpeg.ffmpegPath, args, runInShell: false);
-    final errFuture = p.stderr.transform(utf8.decoder).join();
-    final outFuture = p.stdout.drain<void>();
-    final code = await p.exitCode;
-    final err = await errFuture;
-    await outFuture;
-
-    if (code != 0) {
-      throw FfmpegException('ffmpeg -i $path (motion)', code, err);
-    }
+    ]);
 
     const marker = 'lavfi.signalstats.YAVG=';
     final values = <double>[];
-    for (final line in const LineSplitter().convert(err)) {
+    for (final line in const LineSplitter().convert(text)) {
       final i = line.indexOf(marker);
       if (i < 0) continue;
       final v = double.tryParse(line.substring(i + marker.length).trim());

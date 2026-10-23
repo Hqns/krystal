@@ -51,11 +51,6 @@
             </intent-filter>
         </activity>
 
-        <service
-            android:name=".EncodeService"
-            android:exported="false"
-            android:foregroundServiceType="mediaProcessing" />
-
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"

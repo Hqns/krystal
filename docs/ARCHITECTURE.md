@@ -5,7 +5,7 @@
 ```
              ┌──────────────────────────────────────────────┐
              │                Android app                   │
-             │  picker → queue → progress → share sheet     │
+             │  picker → job → progress → share sheet       │
              └───────────────────────┬──────────────────────┘
                                      │
              ┌───────────────────────▼──────────────────────┐
@@ -13,7 +13,10 @@
              │  Probe → Planner → Encoder → Verify          │
              └───────────────────────┬──────────────────────┘
                                      │
-                          ffmpeg / ffprobe process
+                    Ffmpeg interface (one of two)
+                   ┌─────────────────┴─────────────────┐
+                   ▼                                   ▼
+          DesktopFfmpeg (child process)      FfmpegKitRunner (in-process)
 ```
 
 The core knows nothing about Flutter or Android. It takes a path, returns a plan or a
@@ -29,11 +32,15 @@ the desktop loop possible.
 | `lib/src/plan.dart` | Pure decision: pass-through or encode, target geometry, bitrate |
 | `lib/src/motion.dart` | Motion score via `tblend=difference,signalstats` on a 256×256 downscale |
 | `lib/src/filters.dart` | Builds the `-filter_complex` graph, HDR tone map, full→limited range |
-| `lib/src/ffmpeg.dart` | Process wrapper, progress parsing, scene cuts, capability probes |
+| `lib/src/ffmpeg.dart` | `Ffmpeg` interface, `DesktopFfmpeg` process runner, progress parsing, scene cuts |
 | `lib/src/encode.dart` | Runs the plan, two-pass ABR, retry on overshoot, still clips |
 | `lib/src/verify.dart` | SSIM against the ideal filtered reference, compliance verdict |
 | `lib/src/calibrate.dart` | Calibration chart generation and device profile writing |
-| `bin/krystal.dart` | CLI: `inspect`, `make`, `chart`, `check` |
+| `lib/mobile/ffmpeg_kit_runner.dart` | `Ffmpeg` implementation on FFmpegKit: args in, logs and statistics out |
+| `lib/mobile/krystal_job.dart` | One-at-a-time job state: pick, encode, progress, cancel, result |
+| `lib/main.dart` | App shell: gate card, picker action, progress, result, share |
+| `android/.../MainActivity.kt` | FileProvider share channel (`ACTION_SEND`, `video/mp4`) |
+| `bin/krystal.dart` | CLI: `inspect`, `motion`, `make`, `chart`, `check` |
 
 ## 3. Decision flow
 
@@ -96,19 +103,21 @@ Krystal preserves the source aspect and fits inside a box whose long edge comes 
 the motion class. Padding is a no-op when the aspect already matches, so landscape
 stays landscape, portrait stays portrait, square stays square.
 
-## 6. Android integration (planned)
+## 6. Android integration
 
-| Concern | Plan |
+| Concern | State |
 |---|---|
-| Encoding engine | `ffmpeg_kit_flutter_new` (FFmpegKit with x264, aarch64) |
-| Long jobs | Foreground service with a progress notification |
-| File hand-off | `FileProvider` + `ACTION_SEND` with `video/mp4` |
-| Picker | `ACTION_OPEN_DOCUMENT` / photo picker, multiple selection |
-| Storage | App-private working directory, then a shareable cache copy |
+| Encoding engine | `ffmpeg_kit_flutter_new` 4.6.7 (FFmpegKit full-gpl, aarch64) |
+| Core dispatch | `FfmpegKitRunner` implements the same `Ffmpeg` interface as the desktop runner |
+| Progress | FFmpegKit statistics callback → 0..1 against segment duration |
+| Long jobs | Screen kept awake (`FLAG_KEEP_SCREEN_ON`); foreground service still to do |
+| File hand-off | `FileProvider` (`${applicationId}.fileprovider`) + `ACTION_SEND` with `video/mp4` and `ClipData` |
+| Picker | `image_picker.pickMedia()` → photo picker, image or video |
+| Storage | `cacheDir/shared/` for the finished file, covered by `cache-path` in `file_paths.xml` |
 | Posting | The user posts. No programmatic status publishing. |
 
-The core is written against an `Ffmpeg` abstraction so the Android build can swap the
-process runner for FFmpegKit without touching planner or encoder logic.
+The core is written against the `Ffmpeg` interface, so the planner, filter builder and
+encoder are identical on Windows and Android. Only the runner changes.
 
 ## 7. Failure policy
 
