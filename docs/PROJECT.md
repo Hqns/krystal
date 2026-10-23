@@ -4,7 +4,7 @@ This file is the single living summary of Krystal. It is updated at the end of e
 working session. If it disagrees with any other document, this file wins and the
 other document is stale.
 
-Last updated: **2026-10-22**
+Last updated: **2026-10-23**
 
 ## 1. Objective
 
@@ -30,7 +30,7 @@ quality should remain like the original 4K or 2K."*
 
 ## 3. Where we are
 
-**Phase: core proven on Windows; Android shell not started.**
+**Phase: core proven on Windows; the Android app encodes on-device.**
 
 | Piece | State |
 |---|---|
@@ -39,9 +39,11 @@ quality should remain like the original 4K or 2K."*
 | Dart core (gate, planner, motion, encoder, verifier) | done, `dart analyze` clean |
 | Desktop CLI end-to-end | done, 3 paths verified |
 | Flutter Android scaffold | done, `com.hanspxl.myshine`; debug APK builds |
-| Installed on the Pixel 7a | yes, `com.hanspxl.myshine` 0.1.0 (debug) |
+| `Ffmpeg` interface with desktop + FFmpegKit runners | done, 2026-10-23 |
+| In-app picker, encode, progress, cancel, result | done, 2026-10-23 |
+| Share-to-status handoff (FileProvider + `ACTION_SEND`) | done, 2026-10-23 |
+| First on-device encode, confirmed end to end | pending the 2026-10-23 build |
 | Foreground encode service | not started |
-| Share-to-status handoff | not started |
 | Calibration UI | not started |
 
 ## 4. What was proven on 2026-10-22
@@ -58,11 +60,12 @@ Full evidence: [`MEASUREMENTS.md`](MEASUREMENTS.md).
 ## 5. What is next
 
 1. ~~Flutter Android scaffold under `krystal/`~~ — done, `com.hanspxl.myshine`.
-2. Foreground service around the existing `Encoder`.
-3. FileProvider + share intent that hands the finished file to WhatsApp.
+2. ~~`Ffmpeg` abstraction with an FFmpegKit runner~~ — done.
+3. ~~FileProvider + share intent that hands the finished file to WhatsApp~~ — done.
 4. First real encode on the Pixel 7a, confirmed by pulling the delivered file out of
    the Business `Sent` folder and matching MD5s.
-5. Calibration UI, then photo/EXIF/HEIC support.
+5. Foreground service so a long encode survives the user leaving the app.
+6. Calibration UI, then photo/EXIF/HEIC support.
 
 Order and checkboxes: [`ROADMAP.md`](ROADMAP.md).
 
@@ -91,8 +94,10 @@ D:\MAJANGA
 │  ├─ 00-README.md            research index
 │  ├─ 01..03-*.md             earlier research
 │  └─ superpowers/specs/      the design spec
-├─ krystal/                   Dart core + CLI (Flutter app to be added)
+├─ krystal/                   Flutter app + Dart core + CLI
 │  ├─ lib/src/                gate, planner, motion, encoder, verifier
+│  ├─ lib/mobile/             FFmpegKit runner, job controller
+│  ├─ lib/main.dart           app shell
 │  └─ bin/krystal.dart        CLI
 ├─ assets/                    samples and outputs (media ignored by git)
 ├─ refs/                      reference material (large binaries ignored)
@@ -113,3 +118,4 @@ D:\MAJANGA
 |---|---|
 | 2026-10-21 | Design approved; first spec written. |
 | 2026-10-22 | Gate measured; 4K proven; spec rewritten; core rebuilt; repo initialised; Android scaffold added; application id moved to `com.hanspxl.myshine`; installed on the Pixel 7a; motion ladder validated on real footage; display-matrix rotation fixed. |
+| 2026-10-23 | App made functional: `Ffmpeg` interface, FFmpegKit runner, picker, job controller with progress and cancel, FileProvider share. Prepared status files re-pushed to `Movies/Krystal` and indexed by MediaStore. GitHub remote `Hqns/krystal` connected. |

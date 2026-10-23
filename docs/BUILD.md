@@ -83,16 +83,23 @@ Quirks that cost time before:
   deleting.
 - Status files expire in about 24 h. Compare by filename, never by count.
 
-## 6. Build the APK (once the Flutter shell exists)
+## 6. Build the APK
 
 ```powershell
 cd D:\MAJANGA\krystal
 flutter pub get
 flutter analyze
-flutter build apk --debug
-flutter build apk --release --split-per-abi
+flutter build apk --debug --target-platform android-arm64   # Pixel 7a
 flutter install
 ```
+
+`--target-platform android-arm64` skips the other three ABIs and turns a 312 MB
+all-ABI debug APK into a much smaller one. Leave it out only when the APK must run on
+emulators or x86 devices.
+
+The app does the work in-process through FFmpegKit. The finished file lands in
+`cacheDir/shared/` and is handed to the share sheet through the FileProvider declared
+in `AndroidManifest.xml` (`${applicationId}.fileprovider`).
 
 Android identity and versions:
 
