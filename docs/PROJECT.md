@@ -38,7 +38,8 @@ quality should remain like the original 4K or 2K."*
 | Design spec rewritten to the measurements | done |
 | Dart core (gate, planner, motion, encoder, verifier) | done, `dart analyze` clean |
 | Desktop CLI end-to-end | done, 3 paths verified |
-| Flutter Android scaffold | done, `com.damtechdesigns.krystal`; debug APK builds |
+| Flutter Android scaffold | done, `com.hanspxl.myshine`; debug APK builds |
+| Installed on the Pixel 7a | yes, `com.hanspxl.myshine` 0.1.0 (debug) |
 | Foreground encode service | not started |
 | Share-to-status handoff | not started |
 | Calibration UI | not started |
@@ -56,7 +57,7 @@ Full evidence: [`MEASUREMENTS.md`](MEASUREMENTS.md).
 
 ## 5. What is next
 
-1. ~~Flutter Android scaffold under `krystal/`~~ — done, `com.damtechdesigns.krystal`.
+1. ~~Flutter Android scaffold under `krystal/`~~ — done, `com.hanspxl.myshine`.
 2. Foreground service around the existing `Encoder`.
 3. FileProvider + share intent that hands the finished file to WhatsApp.
 4. First real encode on the Pixel 7a, confirmed by pulling the delivered file out of
@@ -111,4 +112,4 @@ D:\MAJANGA
 | Date | What happened |
 |---|---|
 | 2026-10-21 | Design approved; first spec written. |
-| 2026-10-22 | Gate measured; 4K proven; spec rewritten; core rebuilt; repo initialised; Android scaffold added; application id moved to `com.hanspxl.myshine`; motion ladder validated on real footage; display-matrix rotation fixed. |
+| 2026-10-22 | Gate measured; 4K proven; spec rewritten; core rebuilt; repo initialised; Android scaffold added; application id moved to `com.hanspxl.myshine`; installed on the Pixel 7a; motion ladder validated on real footage; display-matrix rotation fixed. |

@@ -32,6 +32,7 @@ Legend: `[x]` done · `[~]` in progress · `[ ]` not started
 - [x] Application id `com.damtechdesigns.krystal`
 - [x] `minSdk 24`, `compileSdk 36`, `targetSdk 36`, Java 17
 - [x] First debug APK builds (312 MB, all ABIs; release will split per ABI)
+- [x] Installed on the Pixel 7a as `com.hanspxl.myshine`
 - [~] FFmpegKit dependency and `Ffmpeg` abstraction backed by it
 - [ ] File picker, multi-select
 - [ ] Queue screen with per-item state
