@@ -163,12 +163,42 @@ Two findings that only real footage could produce:
 The photo path works on a real camera JPEG but is not yet as clean as the synthetic
 case: 0.934 at 2160×3840. Still-clip tuning is open.
 
-## 10. Caveats
+## 10. On-device app and delivered statuses, 2026-10-23
+
+Three files prepared on the desktop were pushed to `Download/krystal` and
+`Movies/Krystal`, indexed by MediaStore, and posted to **WhatsApp Business** status
+from the phone's gallery. The delivered copies were pulled from
+`.../WhatsApp Business Video/Sent/` and compared stream by stream:
+
+| Delivered | Resolution | Bitrate | Size in → out | Video MD5 | Audio MD5 |
+|---|---|---|---|---|---|
+| `VID-20261023-WA0006` | 1080×2400 | 1,603 kbps | 4,299,507 → 4,288,715 | identical | identical |
+| `VID-20261023-WA0007` | 1280×720 | 1,611 kbps | 1,357,060 → 1,353,572 | identical | identical |
+| `VID-20261023-WA0005` | 2160×3840 | 1,526 kbps | 770,413 → 767,536 | identical | identical |
+
+WhatsApp rewrites container metadata (2.8–10.8 KB smaller) but does not touch the
+H.264 or AAC streams. A 4K still clip survives as 4K.
+
+The same day, the Flutter app ran its first on-device encode through FFmpegKit on the
+Pixel 7a. Source: a 66.2 s gallery video (motion class *general*).
+
+| Output | Resolution | Duration | Video bitrate | Size |
+|---|---|---|---|---|
+| `..._krystal_p1.mp4` | 720×1280 | 31.9 s | 1,604 kbps | 6.83 MB |
+| `..._krystal_p2.mp4` | 720×1280 | 34.3 s | 1,595 kbps | 7.28 MB |
+| `483994_krystal_still.mp4` | 886×1918 | 4.0 s | 1,473 kbps | 0.74 MB |
+
+All three are under the 1,785 kbps wall. The share sheet handed the first part to
+WhatsApp through the FileProvider URI (`ACTION_SEND`, `video/mp4`, `ClipData`), which
+WhatsApp accepted.
+
+## 11. Caveats
 
 - One device, one WhatsApp build. The gate is a client-side constant and is expected
   to hold across devices, but that is **INFERRED**, not measured.
-- Probe clips were synthetic (`testsrc2`) or stills. Real footage has not yet been
-  through the rig; the motion classifier is therefore still a **DEFAULT**.
+- Probe clips were synthetic (`testsrc2`) or stills. The motion classifier has now
+  seen real gallery footage and produced the expected classes, but the thresholds are
+  still tuned on a small sample.
 - Statuses expire after about 24 h and `.Statuses` prunes itself. Diff by filename,
   never by count.
 - The delivered file in `Sent/` is the ground truth. Viewing the status in the other

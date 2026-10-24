@@ -42,7 +42,7 @@ quality should remain like the original 4K or 2K."*
 | `Ffmpeg` interface with desktop + FFmpegKit runners | done, 2026-10-23 |
 | In-app picker, encode, progress, cancel, result | done, 2026-10-23 |
 | Share-to-status handoff (FileProvider + `ACTION_SEND`) | done, 2026-10-23 |
-| First on-device encode, confirmed end to end | pending the 2026-10-23 build |
+| First on-device encode, confirmed end to end | done, 2026-10-23 |
 | Foreground encode service | not started |
 | Calibration UI | not started |
 
@@ -118,4 +118,4 @@ D:\MAJANGA
 |---|---|
 | 2026-10-21 | Design approved; first spec written. |
 | 2026-10-22 | Gate measured; 4K proven; spec rewritten; core rebuilt; repo initialised; Android scaffold added; application id moved to `com.hanspxl.myshine`; installed on the Pixel 7a; motion ladder validated on real footage; display-matrix rotation fixed. |
-| 2026-10-23 | App made functional: `Ffmpeg` interface, FFmpegKit runner, picker, job controller with progress and cancel, FileProvider share. Prepared status files re-pushed to `Movies/Krystal` and indexed by MediaStore. GitHub remote `Hqns/krystal` connected. |
+| 2026-10-23 | App made functional: `Ffmpeg` interface, FFmpegKit runner, picker, job controller with progress and cancel, FileProvider share. Prepared status files re-pushed to `Movies/Krystal` and `Download/krystal`, indexed by MediaStore. GitHub remote `Hqns/krystal` connected. First on-device encode: 66 s clip → two compliant 720×1280 parts; photo → 886×1918 still clip. Three posted statuses came back with identical video and audio MD5s. |
