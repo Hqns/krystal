@@ -57,8 +57,12 @@ class _HomePageState extends State<HomePage> {
   Future<void> _shareResult() async {
     final res = _job.result;
     if (res == null || res.outputs.isEmpty) return;
+    await _sharePath(res.outputs.first);
+  }
+
+  Future<void> _sharePath(String path) async {
     try {
-      await _share.invokeMethod('shareVideo', {'path': res.outputs.first});
+      await _share.invokeMethod('shareVideo', {'path': path});
     } on PlatformException catch (e) {
       _toast('Could not open the share sheet: ${e.message ?? e.code}');
     }
@@ -259,13 +263,29 @@ class _HomePageState extends State<HomePage> {
             ],
           ),
           if (parts > 1) ...[
-            const SizedBox(height: 12),
+            const SizedBox(height: 14),
             Text(
-              'Split into $parts parts. Sharing the first one.',
+              'Split into $parts parts',
               style: theme.textTheme.bodySmall?.copyWith(
-                color: theme.colorScheme.error,
+                color: theme.colorScheme.onSurfaceVariant,
               ),
             ),
+            for (var i = 0; i < res.outputs.length; i++)
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      'Part ${i + 1}  ·  '
+                      '${(res.outputsInfo[i].sizeBytes / 1000000).toStringAsFixed(1)} MB',
+                      style: theme.textTheme.bodySmall,
+                    ),
+                  ),
+                  TextButton(
+                    onPressed: () => _sharePath(res.outputs[i]),
+                    child: const Text('Share'),
+                  ),
+                ],
+              ),
           ],
           for (final w in res.warnings) ...[
             const SizedBox(height: 10),
